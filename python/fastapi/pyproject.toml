@@ -1,0 +1,83 @@
+[project]
+name = "fastapi-service"
+version = "0.1.0"
+description = "Базовый сервис на FastAPI"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi>=0.141.1",
+  "granian>=2.8.2",
+  "pydantic>=2.13.5",
+  "pydantic-settings>=2.15",
+  "structlog>=26.1",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.1",
+  "mypy>=2.3.1",
+  "pre-commit>=4.6.2",
+  "pytest>=9.1.1",
+  "pytest-asyncio>=1.4",
+  "ruff>=0.16.5",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+src = [ "app" ]
+
+[tool.ruff.lint]
+select = [ "ALL" ]
+ignore = [
+  "ANN002",
+  "ANN003",
+  "ANN204",
+  "ANN401",
+  "COM812",
+  "CPY001",
+  "D",
+  "EXE",
+  "INP",
+  "N818",
+  "PGH",
+  "RUF001",
+  "RUF002",
+  "RUF003",
+  "RUF012",
+  "RUF100",
+  "TC",
+]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = [ "PLR2004", "S101" ]
+
+[tool.ruff.lint.flake8-import-conventions]
+banned-from = [ "ast", "datetime" ]
+aliases = { datetime = "dt" }
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+lines-between-types = 1
+
+[tool.mypy]
+mypy_path = [ "app" ]
+files = [ "app", "tests" ]
+explicit_package_bases = true
+warn_unreachable = true
+strict = true
+plugins = [ "pydantic.mypy" ]
+
+[tool.pyright]
+venv = ".venv"
+venvPath = "."
+extraPaths = [ "app" ]
+
+[tool.pytest.ini_options]
+testpaths = [ "tests" ]
+pythonpath = [ "app" ]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
